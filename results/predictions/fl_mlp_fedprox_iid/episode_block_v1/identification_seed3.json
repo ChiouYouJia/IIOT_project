@@ -1,0 +1,19 @@
+{
+  "method": "fl_mlp_fedprox_iid",
+  "task": "identification",
+  "seed": 3,
+  "split": "episode_block_v1",
+  "member": "B",
+  "n_params": 15430,
+  "train_time_s": 351.4582898616791,
+  "infer_time_s": 0.006789684295654297,
+  "hardware": "cpu",
+  "local_model": "mlp",
+  "partition": "iid",
+  "num_clients": 4,
+  "rounds": 200,
+  "local_epochs": 5,
+  "strategy": "fedprox",
+  "best_round": 182,
+  "notes": "hidden=[128, 64], dropout=0.1, Adam lr=0.001, wd=0.0, batch=256, fraction_fit=1.0, mu=0.01, best_round=182 (chosen on val), best_val_score=0.880869"
+}

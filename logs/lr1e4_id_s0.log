@@ -1,0 +1,43 @@
+task=identification, method=lstm_attn_global_w20_lr1e-4, window=20, device=cpu
+  epoch=01 val_score=0.1505
+  epoch=02 val_score=0.1505
+  epoch=03 val_score=0.1505
+  epoch=04 val_score=0.1739
+  epoch=05 val_score=0.3393
+  epoch=06 val_score=0.4597
+  epoch=07 val_score=0.4514
+  epoch=08 val_score=0.4314
+  epoch=09 val_score=0.5171
+  epoch=10 val_score=0.5187
+  epoch=11 val_score=0.5163
+  epoch=12 val_score=0.4999
+  epoch=13 val_score=0.5817
+  epoch=14 val_score=0.5537
+  epoch=15 val_score=0.5517
+  epoch=16 val_score=0.5701
+  epoch=17 val_score=0.5614
+  epoch=18 val_score=0.5417
+  epoch=19 val_score=0.5937
+  epoch=20 val_score=0.6295
+  epoch=21 val_score=0.5687
+  epoch=22 val_score=0.5877
+  epoch=23 val_score=0.6662
+  epoch=24 val_score=0.6490
+  epoch=25 val_score=0.6794
+  epoch=26 val_score=0.6862
+  epoch=27 val_score=0.6806
+  epoch=28 val_score=0.6909
+  epoch=29 val_score=0.6840
+  epoch=30 val_score=0.7096
+  epoch=31 val_score=0.7091
+  epoch=32 val_score=0.6938
+  epoch=33 val_score=0.7063
+  epoch=34 val_score=0.7058
+  epoch=35 val_score=0.7159
+  epoch=36 val_score=0.7204
+  epoch=37 val_score=0.7254
+  epoch=38 val_score=0.7250
+  epoch=39 val_score=0.7316
+  epoch=40 val_score=0.7269
+lstm_attn_global_w20_lr1e-4 identification seed=0: best_val_score=0.7316
+lstm_attn_global_w20_lr1e-4 identification seed=0 done: test predictions saved

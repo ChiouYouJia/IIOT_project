@@ -1,0 +1,19 @@
+task=detection, method=lstm_attn_global_w20_hidden64, window=20, device=cpu
+Traceback (most recent call last):
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 202, in <module>
+    main()
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 198, in main
+    run_one(args.task, seed, args, device)
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 132, in run_one
+    best_val, best_epoch = train_model(
+                           ^^^^^^^^^^^^
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 94, in train_model
+    loss.backward()
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 5706296 bytes.

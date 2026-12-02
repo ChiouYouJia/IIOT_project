@@ -1,0 +1,34 @@
+task=identification, method=lstm_attn_global_w40, window=40, device=cpu
+Traceback (most recent call last):
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 202, in <module>
+    main()
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 198, in main
+    run_one(args.task, seed, args, device)
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 124, in run_one
+    windows = build_windows(data, parts=("train", "val"), window=args.window)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 51, in build_windows
+    indices = position.loc[flow_ids].to_numpy()
+              ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\indexing.py", line 1191, in __getitem__
+    return self._getitem_axis(maybe_callable, axis=axis)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\indexing.py", line 1420, in _getitem_axis
+    return self._getitem_iterable(key, axis=axis)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\indexing.py", line 1360, in _getitem_iterable
+    keyarr, indexer = self._get_listlike_indexer(key, axis)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\indexing.py", line 1558, in _get_listlike_indexer
+    keyarr, indexer = ax._get_indexer_strict(key, axis_name)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\indexes\base.py", line 6202, in _get_indexer_strict
+    keyarr = self.take(indexer)
+             ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\indexes\base.py", line 1166, in take
+    taken = algos.take(
+            ^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\algorithms.py", line 1239, in take
+    result = arr.take(indices, axis=axis)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 169. KiB for an array with shape (21596,) and data type int64

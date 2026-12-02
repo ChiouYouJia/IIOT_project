@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 19, in <module>
+    import torch
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\__init__.py", line 309, in <module>
+    _load_dll_libraries()
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\__init__.py", line 292, in _load_dll_libraries
+    raise err
+OSError: [WinError 1114] 動態連結程式庫 (DLL) 初始化例行程序失敗。 Error loading "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\lib\shm.dll" or one of its dependencies.

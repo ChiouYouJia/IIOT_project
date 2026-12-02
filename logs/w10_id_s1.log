@@ -1,0 +1,31 @@
+task=identification, method=lstm_attn_global_w10, window=10, device=cpu
+Traceback (most recent call last):
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 202, in <module>
+    main()
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 198, in main
+    run_one(args.task, seed, args, device)
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 132, in run_one
+    best_val, best_epoch = train_model(
+                           ^^^^^^^^^^^^
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 93, in train_model
+    loss = criterion(model(xb.to(device)), yb.to(device))
+                     ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\IIOT_project\src\models\lstm_attention.py", line 32, in forward
+    hidden_states, _ = self.lstm(x)
+                       ^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\rnn.py", line 1164, in forward
+    result = _VF.lstm(
+             ^^^^^^^^^
+RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 1310720 bytes.

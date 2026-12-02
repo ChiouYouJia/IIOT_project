@@ -1,0 +1,26 @@
+task=identification, method=lstm_attn_global_w10_bs64_d01, window=10, device=cpu
+  epoch=01 val_score=0.6960
+  epoch=02 val_score=0.7173
+  epoch=03 val_score=0.7352
+  epoch=04 val_score=0.8537
+  epoch=05 val_score=0.8509
+  epoch=06 val_score=0.8623
+  epoch=07 val_score=0.8702
+  epoch=08 val_score=0.8644
+  epoch=09 val_score=0.8487
+  epoch=10 val_score=0.8525
+  epoch=11 val_score=0.8692
+  epoch=12 val_score=0.8301
+  epoch=13 val_score=0.8714
+  epoch=14 val_score=0.8626
+  epoch=15 val_score=0.8789
+  epoch=16 val_score=0.8311
+  epoch=17 val_score=0.8685
+  epoch=18 val_score=0.8783
+  epoch=19 val_score=0.8770
+  epoch=20 val_score=0.8491
+  epoch=21 val_score=0.8743
+  epoch=22 val_score=0.8503
+  epoch=23 val_score=0.8439
+lstm_attn_global_w10_bs64_d01 identification seed=1: best_val_score=0.8789
+lstm_attn_global_w10_bs64_d01 identification seed=1 done: test predictions saved

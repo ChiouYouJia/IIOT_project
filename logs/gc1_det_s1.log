@@ -1,0 +1,40 @@
+task=detection, method=lstm_attn_global_w10_gc1, window=10, device=cpu
+  epoch=01 val_score=0.6834
+  epoch=02 val_score=0.7693
+  epoch=03 val_score=0.8583
+  epoch=04 val_score=0.8533
+  epoch=05 val_score=0.8865
+  epoch=06 val_score=0.8921
+  epoch=07 val_score=0.9409
+  epoch=08 val_score=0.8904
+  epoch=09 val_score=0.9532
+  epoch=10 val_score=0.9581
+  epoch=11 val_score=0.9704
+  epoch=12 val_score=0.9442
+  epoch=13 val_score=0.9521
+  epoch=14 val_score=0.9624
+  epoch=15 val_score=0.9645
+  epoch=16 val_score=0.9725
+  epoch=17 val_score=0.9626
+  epoch=18 val_score=0.9677
+  epoch=19 val_score=0.9086
+  epoch=20 val_score=0.9766
+  epoch=21 val_score=0.9752
+Traceback (most recent call last):
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 213, in <module>
+    main()
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 209, in main
+    run_one(args.task, seed, args, device)
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 137, in run_one
+    best_val, best_epoch = train_model(
+                           ^^^^^^^^^^^^
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 94, in train_model
+    loss.backward()
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\autograd\__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\autograd\graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 1310720 bytes.

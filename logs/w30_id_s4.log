@@ -1,0 +1,21 @@
+task=identification, method=lstm_attn_global_w30, window=30, device=cpu
+  epoch=01 val_score=0.2624
+  epoch=02 val_score=0.4605
+  epoch=03 val_score=0.5195
+  epoch=04 val_score=0.5362
+  epoch=05 val_score=0.6021
+  epoch=06 val_score=0.7455
+  epoch=07 val_score=0.8018
+  epoch=08 val_score=0.8139
+  epoch=09 val_score=0.8123
+  epoch=10 val_score=0.8187
+  epoch=11 val_score=0.7966
+  epoch=12 val_score=0.8155
+  epoch=13 val_score=0.7759
+  epoch=14 val_score=0.8140
+  epoch=15 val_score=0.7809
+  epoch=16 val_score=0.8172
+  epoch=17 val_score=0.8153
+  epoch=18 val_score=0.7970
+lstm_attn_global_w30 identification seed=4: best_val_score=0.8187
+lstm_attn_global_w30 identification seed=4 done: test predictions saved

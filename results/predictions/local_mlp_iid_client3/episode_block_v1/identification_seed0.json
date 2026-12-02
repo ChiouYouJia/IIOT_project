@@ -1,0 +1,20 @@
+{
+  "method": "local_mlp_iid_client3",
+  "task": "identification",
+  "seed": 0,
+  "split": "episode_block_v1",
+  "member": "B",
+  "n_params": 15430,
+  "train_time_s": 10.502428531646729,
+  "infer_time_s": 0.0353846549987793,
+  "hardware": "cpu",
+  "local_model": "mlp",
+  "partition": "iid",
+  "num_clients": 1,
+  "rounds": 0,
+  "local_epochs": 39,
+  "strategy": "local_only",
+  "client": 3,
+  "n_train": 5236,
+  "notes": "local-only client 3 of iid; hidden=[128, 64], dropout=0.1, Adam lr=0.001, wd=0.0, batch=256, max_epochs=100, patience=10, best_epoch=39, best_val_score=0.829146"
+}

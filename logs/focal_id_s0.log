@@ -1,0 +1,27 @@
+task=identification, method=lstm_attn_global_w10_bs64_focal, window=10, device=cpu
+  epoch=01 val_score=0.6962
+  epoch=02 val_score=0.7634
+  epoch=03 val_score=0.8215
+  epoch=04 val_score=0.8010
+  epoch=05 val_score=0.8222
+  epoch=06 val_score=0.7265
+  epoch=07 val_score=0.8588
+  epoch=08 val_score=0.8548
+  epoch=09 val_score=0.8717
+  epoch=10 val_score=0.8638
+  epoch=11 val_score=0.8587
+  epoch=12 val_score=0.7825
+  epoch=13 val_score=0.8394
+  epoch=14 val_score=0.8756
+  epoch=15 val_score=0.8625
+  epoch=16 val_score=0.8791
+  epoch=17 val_score=0.8518
+  epoch=18 val_score=0.8701
+  epoch=19 val_score=0.8612
+  epoch=20 val_score=0.8643
+  epoch=21 val_score=0.8725
+  epoch=22 val_score=0.8469
+  epoch=23 val_score=0.8421
+  epoch=24 val_score=0.8617
+lstm_attn_global_w10_bs64_focal identification seed=0: best_val_score=0.8791
+lstm_attn_global_w10_bs64_focal identification seed=0 done: test predictions saved

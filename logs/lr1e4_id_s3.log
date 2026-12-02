@@ -1,0 +1,43 @@
+task=identification, method=lstm_attn_global_w20_lr1e-4, window=20, device=cpu
+Traceback (most recent call last):
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 202, in <module>
+    main()
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 198, in main
+    run_one(args.task, seed, args, device)
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 132, in run_one
+    best_val, best_epoch = train_model(
+                           ^^^^^^^^^^^^
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 84, in train_model
+    optimizer = torch.optim.Adam(model.parameters(), lr=args.learning_rate)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\optim\adam.py", line 102, in __init__
+    super().__init__(params, defaults)
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\optim\optimizer.py", line 424, in __init__
+    self.add_param_group(cast(dict[str, Any], param_group))
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\_compile.py", line 47, in inner
+    import torch._dynamo
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\_dynamo\__init__.py", line 13, in <module>
+    from . import (
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\_dynamo\aot_compile.py", line 17, in <module>
+    from torch._dynamo.convert_frame import GraphRuntimeEnv
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\_dynamo\convert_frame.py", line 62, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\_dynamo\symbolic_convert.py", line 54, in <module>
+    from torch._dynamo.exc import (
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\_dynamo\exc.py", line 72, in <module>
+    from .utils import counters
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\_dynamo\utils.py", line 68, in <module>
+    import torch.fx.experimental.symbolic_shapes
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\fx\experimental\symbolic_shapes.py", line 3, in <module>
+    import sympy
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\sympy\__init__.py", line 176, in <module>
+    from .solvers import (solve, solve_linear_system, solve_linear_system_LU,
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\sympy\solvers\__init__.py", line 13, in <module>
+    from .solvers import solve, solve_linear_system, solve_linear_system_LU, \
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1087, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1187, in get_data
+MemoryError

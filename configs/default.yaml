@@ -37,7 +37,7 @@ gnn:
 federated:
   num_clients: 4
   partition: non_iid_attack  # iid | non_iid_attack；切分檔 data/splits/fl_<partition>_v1.csv
-  rounds: 50
+  rounds: 200                # 依 val 選定 (non-IID 在 100 round 時仍在上升)；選 round 也只看 val
   local_epochs: 5
   local_model: mlp           # mlp (主要實驗) | lstm (第 5 週，沿用 temporal 設定)
   strategy: fedavg           # fedavg | fedprox

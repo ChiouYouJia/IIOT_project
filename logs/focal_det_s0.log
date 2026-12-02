@@ -1,0 +1,21 @@
+task=detection, method=lstm_attn_global_w10_bs64_focal, window=10, device=cpu
+  epoch=01 val_score=0.8880
+  epoch=02 val_score=0.9120
+  epoch=03 val_score=0.9493
+  epoch=04 val_score=0.9588
+  epoch=05 val_score=0.9753
+  epoch=06 val_score=0.9750
+  epoch=07 val_score=0.9587
+  epoch=08 val_score=0.9770
+  epoch=09 val_score=0.9767
+  epoch=10 val_score=0.9843
+  epoch=11 val_score=0.9523
+  epoch=12 val_score=0.9795
+  epoch=13 val_score=0.9843
+  epoch=14 val_score=0.9792
+  epoch=15 val_score=0.9820
+  epoch=16 val_score=0.9804
+  epoch=17 val_score=0.9814
+  epoch=18 val_score=0.9838
+lstm_attn_global_w10_bs64_focal detection seed=0: best_val_score=0.9843
+lstm_attn_global_w10_bs64_focal detection seed=0 done: test predictions saved

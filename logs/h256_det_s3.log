@@ -1,0 +1,59 @@
+task=detection, method=lstm_attn_global_w20_h256, window=20, device=cpu
+  epoch=01 val_score=0.6602
+  epoch=02 val_score=0.5901
+  epoch=03 val_score=0.6398
+  epoch=04 val_score=0.7234
+  epoch=05 val_score=0.7333
+  epoch=06 val_score=0.8660
+  epoch=07 val_score=0.8937
+  epoch=08 val_score=0.9438
+  epoch=09 val_score=0.9210
+  epoch=10 val_score=0.9622
+  epoch=11 val_score=0.9579
+  epoch=12 val_score=0.9618
+  epoch=13 val_score=0.9721
+  epoch=14 val_score=0.9679
+  epoch=15 val_score=0.9769
+  epoch=16 val_score=0.9761
+  epoch=17 val_score=0.9745
+  epoch=18 val_score=0.9818
+  epoch=19 val_score=0.9830
+  epoch=20 val_score=0.9734
+  epoch=21 val_score=0.9801
+  epoch=22 val_score=0.9817
+  epoch=23 val_score=0.9777
+  epoch=24 val_score=0.9837
+  epoch=25 val_score=0.9750
+  epoch=26 val_score=0.9825
+  epoch=27 val_score=0.9833
+  epoch=28 val_score=0.9830
+Traceback (most recent call last):
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 202, in <module>
+    main()
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 198, in main
+    run_one(args.task, seed, args, device)
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 132, in run_one
+    best_val, best_epoch = train_model(
+                           ^^^^^^^^^^^^
+  File "E:\IIOT_project\scripts\lstm_attn_global_w20.py", line 93, in train_model
+    loss = criterion(model(xb.to(device)), yb.to(device))
+                     ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\IIOT_project\src\models\lstm_attention.py", line 32, in forward
+    hidden_states, _ = self.lstm(x)
+                       ^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\User\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\rnn.py", line 1164, in forward
+    result = _VF.lstm(
+             ^^^^^^^^^
+RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 1064960 bytes.
