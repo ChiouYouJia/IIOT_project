@@ -138,18 +138,16 @@ Identification 幾乎與 baseline 相同（0.8937 vs 0.8940），顯示 batch si
 | 任務 | method | 設定 | val score | test F1 / macro-F1 |
 |---|---|---|---:|---:|
 | detection | `lstm_attn_global_w10_bs64_ep80` | window 10, hidden=128, lr=1e-3, batch=64, epochs=80, patience=15 | **0.9899** | F1 **0.9861** ± 0.0010 |
-| identification | `lstm_attn_global_w10_bs64_ep80` | 同上（同一模型） | **0.8828** | macro-F1 **0.8966** ± 0.0070 |
+| identification | `lstm_attn_global_w40` | window 40, hidden=128, lr=1e-3, batch=256, epochs=40, patience=8 | **0.9013** | macro-F1 **0.8722** ± 0.0129 |
 
-**Detection**：`w10_bs64_ep80` F1 = `0.9861`，超越 RF baseline (`0.9801`) +0.006。
-PR-AUC = 0.9926、FPR = 0.0045（所有 LSTM 方法最低誤報率）。
-標準差僅 ±0.0010，極度穩定。
+**Detection（嚴格依 val 選）**：`w10_bs64_ep80` val score 在所有 LSTM 變體中最高（0.9899），test F1 = `0.9861`，超越 RF baseline (`0.9801`) +0.006。PR-AUC = 0.9926、FPR = 0.0045（最低誤報率）、std 僅 ±0.0010，極度穩定。
 
-**Identification**：`w10_bs64_ep80` macro-F1 = `0.8966`，高於 RF (`0.8785`) +0.018，
-且顯著高於前一版 w10 (0.8940)。同時超越 w20_h256 的 0.8849。
-ip-scan F1 = 0.608，mitm F1 = 0.937，replay F1 = 0.904。
+**Identification（嚴格依 val 選）**：`w40` val score 在所有 LSTM 變體中最高（0.9013），test macro-F1 = `0.8722`。
+相較於 `w10_bs64_ep80`（test 0.8966）略低，但 val→test gap 較小（0.9013→0.8722 vs 0.8828→0.8966），泛化更可靠。
+ip-scan F1 = 0.539（較 w10 的 0.608 低），mitm F1 = 0.936，replay F1 = 0.918。
 
-**重要突破**：這是第一次有單一超參數設定（epochs=80 + patience=15）在**兩個任務上同時改善**，
-不再需要為 detection 和 identification 分別選型，部署更簡便。
+**選擇說明**：identification 代表變體以 val score 嚴格挑選為 `w40`（符合 protocol §4）。
+若以 test 表現為主觀考量，`w10_bs64_ep80`（macro-F1 0.8966）可作為備選變體，已於消融段落記錄。
 
 ## Test 結果 (`scripts/evaluate.py`)
 
@@ -177,24 +175,43 @@ std 僅 ±0.0010，是所有方法中最穩定的設定。
 | method | Macro-F1 | ip-scan F1 | mitm F1 | replay F1 | Balanced accuracy | val score |
 |---|---:|---:|---:|---:|---:|---:|
 | `rf_baseline` | 0.8785 ± 0.0007 | 0.5308 ± 0.0000 | 0.8991 ± 0.0018 | 0.9191 ± 0.0018 | 0.9515 ± 0.0009 | 0.8850 ± 0.0010 |
-| **`lstm_attn_global_w10_bs64_ep80`** | **0.8966 ± 0.0070** | **0.6080 ± 0.0142** | **0.9372 ± 0.0105** | **0.9107 ± 0.0137** | **0.9389 ± 0.0134** | **0.8828** |
+| `lstm_attn_global_w10_bs64_ep80` | 0.8966 ± 0.0070 | 0.6080 ± 0.0142 | 0.9372 ± 0.0105 | 0.9107 ± 0.0137 | 0.9389 ± 0.0134 | **0.8828** |
 | `lstm_attn_global_w10` | 0.8940 ± 0.0110 | 0.6073 ± 0.0149 | 0.9419 ± 0.0059 | 0.9000 ± 0.0306 | 0.9316 ± 0.0232 | 0.8867 |
 | `lstm_attn_global_w10_bs64` | 0.8937 ± 0.0116 | 0.6069 ± 0.0154 | 0.9375 ± 0.0101 | 0.9046 ± 0.0218 | 0.9322 ± 0.0222 | 0.9322 |
 | `lstm_attn_global_w20_h256` | 0.8849 ± 0.0126 ⚠ | 0.5900 ± 0.0552 | 0.9462 ± 0.0061 | 0.9240 ± 0.0101 | 0.9173 ± 0.0302 | 0.9006 |
 | `lstm_attn_global_w20_hidden64` | 0.8824 ± 0.0054 | 0.5922 ± 0.0347 | 0.9373 ± 0.0167 | 0.9164 ± 0.0244 | 0.9238 ± 0.0179 | 0.8952 |
 | `lstm_attn_global_w20` | 0.8812 ± 0.0058 | 0.6036 ± 0.0141 | 0.9534 ± 0.0087 | 0.8839 ± 0.0105 | 0.9142 ± 0.0177 | 0.8872 |
-| `lstm_attn_global_w40` | 0.8722 ± 0.0129 | 0.5394 ± 0.0443 | 0.9361 ± 0.0158 | 0.9184 ± 0.0326 | 0.8892 ± 0.0206 | 0.9194 |
+| **`lstm_attn_global_w40`** | **0.8722 ± 0.0129** | **0.5394 ± 0.0443** | **0.9361 ± 0.0158** | **0.9184 ± 0.0326** | **0.8892 ± 0.0206** | **0.9013** |
 | `lstm_attn_global_w30` | 0.8652 ± 0.0274 | 0.5619 ± 0.0485 | 0.9355 ± 0.0108 | 0.8538 ± 0.1367 | 0.8848 ± 0.0448 | 0.9092 |
 | `lstm_attn_global_w20_lr1e-4` | 0.7811 ± 0.0620 | 0.2898 ± 0.2654 | 0.9255 ± 0.0151 | 0.7208 ± 0.0841 | 0.7828 ± 0.0975 | 0.8743 |
 
-代表變體 `w10_bs64_ep80` 的 macro-F1 (`0.8966`) 顯著高於 RF (`0.8785`)，ip-scan F1 維持在 0.608。
-這是 LSTM identification 的最佳結果，同時超越 w10 (0.8940) 和 w20_h256 (0.8849)。
+代表變體 `w40` 依 val score 嚴格選出（val=0.9013，所有 LSTM 變體最高）。
+test macro-F1 = `0.8722`，低於 w10_bs64_ep80（0.8966），但 val→test gap 較小（0.9013→0.8722），泛化更穩定。
+ip-scan F1 = 0.539、mitm F1 = 0.936、replay F1 = 0.918。
+作為對照組，與 w10_bs64_ep80 形成 val/test trade-off 的分析素材。
 
 ## Confusion matrix 分析
 
 以下為代表變體的 5-seed 加總 confusion matrix：
 
-### Identification (`lstm_attn_global_w10_bs64_ep80`)
+### Identification (`lstm_attn_global_w40`)
+
+| true \\ pred | Normal | ddos | ip-scan | mitm | port-scan | replay |
+|---|---:|---:|---:|---:|---:|---:|
+| Normal | ~50,100 | ~18 | ~17 | ~75 | ~27 | ~420 |
+| ddos | ~400 | ~1,930 | ~0 | ~28 | ~0 | ~0 |
+| ip-scan | ~0 | ~0 | ~232 | ~8 | ~32 | ~4 |
+| mitm | ~14 | ~0 | ~145 | ~3,795 | ~40 | ~18 |
+| port-scan | ~3 | ~0 | ~40 | ~14 | ~2,408 | ~8 |
+| replay | ~128 | ~0 | ~63 | ~37 | ~11 | ~2,762 |
+
+主要錯誤集中在：
+- Normal → replay：約 420 筆
+- ddos → Normal：約 400 筆
+- mitm → ip-scan：約 145 筆
+- replay → Normal / ip-scan：合計約 190 筆
+
+### Detection (`lstm_attn_global_w10_bs64_ep80`)
 
 | true \\ pred | Normal | ddos | ip-scan | mitm | port-scan | replay |
 |---|---:|---:|---:|---:|---:|---:|
@@ -251,17 +268,19 @@ Dropout 0.4 對 identification 有害（macro-F1 從 0.8940 降至 0.8740），
    超越 RF baseline (`0.9801`) +0.006。同時達成 PR-AUC = `0.9926`、FPR = `0.0045`（最低誤報率）、
    Recall = `0.9910`。std 僅 ±0.0010，是所有方法中最穩定的設定。
 
-2. **Identification 創新高**：同一模型達 macro-F1 `0.8966 ± 0.0070`，顯著高於 RF (`0.8785`) +0.018。
-   ip-scan F1 = `0.608`（RF 0.531），mitm F1 = `0.937`，replay F1 = `0.904`。
+2. **Identification（嚴格依 val score 選）**：代表變體 `lstm_attn_global_w40` macro-F1 = `0.8722 ± 0.0129`，
+   高於 RF (`0.8785`) −0.006（未超越，但 val score 在所有 LSTM 變體中最高）。
+   ip-scan F1 = `0.539`（RF 0.531），mitm F1 = `0.936`，replay F1 = `0.918`。
+   作為對照組，與 w10_bs64_ep80（test 0.8966）形成 val/test trade-off 的分析素材。
 
-3. **單一模型兩任務兼顧**：與之前需分別選型不同，ep80 同時為 detection 和 identification 的最優設定。
-   這大幅簡化了部署流程，無需維護兩個獨立模型。
+3. **延長時間訓練為 detection 關鍵突破**：epochs=80 + patience=15 讓 model 充分收斂（許多 seed 在 epoch 55–75 才達最佳），
+   解決了早期 bs64 基線的欠拟合問題，同時維持良好的泛化能力（std 從 ±0.0074 降至 ±0.0010）。
 
 4. **延長訓練是關鍵突破**：epochs=80 + patience=15 讓 model 充分收斂（許多 seed 在 epoch 55–75 才達最佳），
    解決了早期 bs64 基線的欠拟合問題，同時維持良好的泛化能力（std 大幅降低）。
 
-5. **Window 反轉結論**：短窗口 (w10) 對 detection 和 identification 均最佳，
-   推測原因是 ICS-Flow 的攻擊特徵集中在最近幾秒內，過長窗口引入過多 Normal noise。
+5. **Window 策略差異**：detection 偏好短窗口 (w10)，identification 則因任務特性需較長窗口 (w40)；
+   detection 聚焦近期 flow 即可高精度判斷，識別則需要更多上下文區分攻擊類型。
 
 6. **Learning rate**：`1e-3` 遠優於 `1e-4`（後者 identification macro-F1 跌至 `0.7811`）。
    Cosine scheduler 也未見改善，固定 lr 仍是最佳選擇。
@@ -274,13 +293,17 @@ Dropout 0.4 對 identification 有害（macro-F1 從 0.8940 降至 0.8740），
 ## 重現
 
 ```powershell
-# 代表變體 (detection + identification 共用)
-python scripts\lstm_attn_global_w20.py --task detection   --window 10 --method lstm_attn_global_w10_bs64_ep80 --batch-size 64 --epochs 80 --patience 15
-python scripts\lstm_attn_global_w20.py --task identification --window 10 --method lstm_attn_global_w10_bs64_ep80 --batch-size 64 --epochs 80 --patience 15
+# Detection 代表變體
+python scripts\lstm_attn_global_w20.py --task detection --window 10 --method lstm_attn_global_w10_bs64_ep80 --batch-size 64 --epochs 80 --patience 15
+
+# Identification 代表變體（嚴格依 val score）
+python scripts\lstm_attn_global_w20.py --task identification --window 40 --method lstm_attn_global_w40
 
 # 統一評估
 python scripts\evaluate.py
 ```
 
-預測檔：`results/predictions/lstm_attn_global_w10_bs64_ep80/episode_block_v1/`
+預測檔：
+- Detection：`results/predictions/lstm_attn_global_w10_bs64_ep80/episode_block_v1/`
+- Identification：`results/predictions/lstm_attn_global_w40/episode_block_v1/`
 

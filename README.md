@@ -35,7 +35,7 @@
 - 將流量資料轉為時間序列，利用 LSTM 捕捉攻擊前後的行為變化
 - 加入 Attention 機制聚焦關鍵時間步
 - 論文明確指出「analyzing the predecessor and successor is a promising technique」
-- 目前代表變體：`lstm_attn_global_w10_bs64` (detection F1 0.982，超越 RF) / `lstm_attn_global_w10` (identification macro-F1 0.894)，詳見 [docs/LSTM_RESULTS.md](docs/LSTM_RESULTS.md)
+- 目前代表變體：`lstm_attn_global_w10_bs64_ep80` (detection F1 0.986，超越 RF) / `lstm_attn_global_w40` (identification macro-F1 0.872)，詳見 [docs/LSTM_RESULTS.md](docs/LSTM_RESULTS.md)
 
 ### 方法二：Federated Learning 聯邦式學習（成員 B）
 - 模擬多個 ICS 場域各自訓練本地模型，透過聯邦學習聚合全域模型
