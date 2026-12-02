@@ -1,0 +1,21 @@
+{
+  "method": "local_mlp_noniid_client1",
+  "task": "detection",
+  "seed": 4,
+  "split": "episode_block_v1",
+  "member": "B",
+  "detection_from": "separate",
+  "n_params": 15170,
+  "train_time_s": 20.69696593284607,
+  "infer_time_s": 0.02853703498840332,
+  "hardware": "cpu",
+  "local_model": "mlp",
+  "partition": "non_iid_attack",
+  "num_clients": 1,
+  "rounds": 0,
+  "local_epochs": 46,
+  "strategy": "local_only",
+  "client": 1,
+  "n_train": 6641,
+  "notes": "local-only client 1 of non_iid_attack; hidden=[128, 64], dropout=0.1, Adam lr=0.001, wd=0.0, batch=256, max_epochs=100, patience=10, best_epoch=46, best_val_score=0.878327"
+}

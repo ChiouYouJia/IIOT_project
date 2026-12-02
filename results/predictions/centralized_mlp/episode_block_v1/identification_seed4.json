@@ -1,0 +1,18 @@
+{
+  "method": "centralized_mlp",
+  "task": "identification",
+  "seed": 4,
+  "split": "episode_block_v1",
+  "member": "B",
+  "n_params": 15430,
+  "train_time_s": 33.64604043960571,
+  "infer_time_s": 0.028697729110717773,
+  "hardware": "cpu",
+  "local_model": "mlp",
+  "partition": "centralized",
+  "num_clients": 1,
+  "rounds": 0,
+  "local_epochs": 41,
+  "strategy": "centralized",
+  "notes": "hidden=[128, 64], dropout=0.1, Adam lr=0.001, wd=0.0, batch=256, max_epochs=100, patience=10, best_epoch=41, best_val_score=0.882202"
+}

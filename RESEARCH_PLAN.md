@@ -104,10 +104,11 @@
 | 第 5 週 | 若 LSTM 明顯較好：用與 A 相同的 LSTM 架構跑 FL-LSTM 作為代表變體；否則以 FL-MLP 為代表，繼續 Non-IID 分析 |
 
 **核心實驗**:
-- [ ] Binary detection + multi-class identification (兩個任務都要在 FL 設定下完成)
-- [ ] Centralized vs Federated 效能比較 (一律與同架構比較：FL-MLP 對 ANN，FL-LSTM 對 A 的 LSTM)
-- [ ] IID vs Non-IID 資料分佈的影響 (Non-IID 下部分 client 缺少某些攻擊類別，觀察多類別 per-class F1 的變化)
-- [ ] FedAvg vs FedProx 聚合策略比較
+- [x] Binary detection + multi-class identification (兩個任務都要在 FL 設定下完成)
+- [x] Centralized vs Federated 效能比較 (一律與同架構比較：FL-MLP 對 ANN，FL-LSTM 對 A 的 LSTM)
+- [x] IID vs Non-IID 資料分佈的影響 (Non-IID 下部分 client 缺少某些攻擊類別，觀察多類別 per-class F1 的變化)
+- [x] FedAvg vs FedProx 聚合策略比較
+- [x] 第 4 週檢查：A 的 LSTM val macro-F1 (0.883) 未勝過 ANN (0.884) → 以 FL-MLP 為代表 (見 `docs/FL_RESULTS.md`)
 
 **交付物**: `src/models/federated.py`, `notebooks/05_federated.ipynb`, `data/splits/fl_<partition>_v1.csv`
 

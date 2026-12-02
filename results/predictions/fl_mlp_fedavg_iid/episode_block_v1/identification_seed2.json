@@ -1,0 +1,19 @@
+{
+  "method": "fl_mlp_fedavg_iid",
+  "task": "identification",
+  "seed": 2,
+  "split": "episode_block_v1",
+  "member": "B",
+  "n_params": 15430,
+  "train_time_s": 483.3023352622986,
+  "infer_time_s": 0.007122993469238281,
+  "hardware": "cpu",
+  "local_model": "mlp",
+  "partition": "iid",
+  "num_clients": 4,
+  "rounds": 200,
+  "local_epochs": 5,
+  "strategy": "fedavg",
+  "best_round": 159,
+  "notes": "hidden=[128, 64], dropout=0.1, Adam lr=0.001, wd=0.0, batch=256, fraction_fit=1.0, best_round=159 (chosen on val), best_val_score=0.881371"
+}
