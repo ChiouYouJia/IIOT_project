@@ -42,6 +42,7 @@
 - 主要實驗以逐筆 MLP 為本地模型；若 LSTM 明顯較好，再加做 FL-LSTM
 - 探索 Non-IID 資料分佈下的異常偵測效能
 - 比較 FedAvg / FedProx 聯邦策略
+- 目前結果：代表變體 `fl_mlp_fedprox_iid` (detection F1 0.973、identification macro-F1 0.873)，與同架構集中式 MLP (0.975 / 0.874) 相當，遠勝 local-only；Non-IID 下 FedProx 明顯優於 FedAvg (detection F1 0.964 vs 0.905)，詳見 [docs/FL_RESULTS.md](docs/FL_RESULTS.md)
 
 ### 方法三：Graph Neural Network（成員 C）
 - 將網路流量建模為圖結構 (節點=ICS 元件 `sAddress`/`rAddress`, 邊=通訊流量)
@@ -58,17 +59,18 @@ IIOT_project/
 │   └── environment.yml          # Conda 環境設定
 ├── docs/
 │   ├── EVALUATION_PROTOCOL.md   # 評估規範 (全員必讀)
+│   ├── FL_RESULTS.md            # 成員 B 的 FL 實驗紀錄
 │   ├── GNN_RESULTS.md           # 成員 C 的 GNN 實驗紀錄
 │   └── LSTM_RESULTS.md          # 成員 A 的 LSTM 實驗紀錄
 ├── data/
 │   ├── raw/                     # 原始資料 (從 Kaggle 下載)
-│   ├── splits/                  # 共用切分檔 (已 commit，不可自行重切)
+│   ├── splits/                  # 共用切分檔 + FL client 切分 fl_*_v1.csv (已 commit，不可自行重切)
 │   └── processed/               # 前處理後的資料
-├── notebooks/                   # 分析 notebook：03_lstm / 04_gnn
+├── notebooks/                   # 分析 notebook：03_lstm / 04_gnn / 05_federated
 ├── src/
 │   ├── data/
 │   │   └── loader.py            # 資料載入 + 共用切分 (load_split, sort_by_time)
-│   ├── models/                  # lstm_attention.py / gnn_detector.py
+│   ├── models/                  # lstm_attention.py / gnn_detector.py / federated.py
 │   └── utils/
 │       └── metrics.py           # 評估指標 + save_predictions
 ├── scripts/
@@ -77,6 +79,8 @@ IIOT_project/
 │   ├── baseline_dt_ann.py       # DT / ANN 基線 (論文 Table 11 超參數)
 │   ├── lstm_attn_global_w20.py  # LSTM + Attention 正式訓練與預測
 │   ├── train_gnn.py             # GNN (EdgeGAT) 訓練 + 輸出預測
+│   ├── make_fl_splits.py        # FL client 切分 (已執行，勿重跑覆蓋)
+│   ├── train_federated.py       # FL / centralized / local-only MLP 訓練 + 輸出預測
 │   └── evaluate.py              # 統一評估、產生排行榜
 ├── configs/
 │   └── default.yaml             # 實驗配置 (只有 data 區塊強制共用)
@@ -123,6 +127,11 @@ python scripts/baseline_dt_ann.py
 # LSTM + Attention
 python scripts/lstm_attn_global_w20.py --task identification
 python scripts/lstm_attn_global_w20.py --task detection
+
+# Federated Learning (FedAvg / FedProx × IID / Non-IID、centralized、local-only)
+python scripts/train_federated.py --mode fl --strategy fedprox --partition non_iid_attack
+python scripts/train_federated.py --mode centralized
+python scripts/train_federated.py --mode local --partition non_iid_attack
 
 # 讀取所有人的預測檔，產生 results/leaderboard_episode_block_v1.md
 python scripts/evaluate.py
